@@ -1,0 +1,15 @@
+{
+  "total_rows": 1067371,
+  "valid_rows": 776577,
+  "quarantined_rows": 290794,
+  "valid_ratio": 0.7276,
+  "violations_by_rule": {
+    "missing_customer_id": 243007,
+    "duplicate_row": 34335,
+    "non_positive_quantity": 22950,
+    "cancelled_invoice": 19494,
+    "non_positive_price": 6207,
+    "non_product_code": 6093,
+    "invalid_invoice_no": 6
+  }
+}
