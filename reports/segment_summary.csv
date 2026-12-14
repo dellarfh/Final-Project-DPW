@@ -1,0 +1,5 @@
+segment,customers,recency_median,frequency_median,monetary_median,monetary_total,revenue_share_pct
+1,1191,17.0,13.0,4890.11,12547595.46,73.51
+2,1260,24.0,3.0,716.46,1055624.89,6.18
+3,1447,185.0,4.0,1450.04,2847791.36,16.68
+4,1954,402.0,1.0,273.345,617556.26,3.62
