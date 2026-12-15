@@ -23,8 +23,6 @@ jobs:
       - run: docker compose build
       - name: Uji DAG di dalam image
         run: >
-          docker compose run --rm --entrypoint python airflow -c
-          "from airflow.models import DagBag;
-          b = DagBag('/opt/airflow/dags', include_examples=False);
-          assert not b.import_errors, b.import_errors;
-          assert 'retail_segmentation_pipeline' in b.dags"
+          docker compose run --rm -v "$PWD:/opt/repo" -w /opt/repo --entrypoint bash airflow -c
+          "pip install -q pytest==9.2.0 &&
+          python -m pytest -v --noconftest -p no:cacheprovider tests/dags"
