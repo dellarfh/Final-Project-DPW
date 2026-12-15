@@ -53,3 +53,17 @@ erDiagram
     string country_name
   }
 ```
+
+## Arsitektur sistem
+```mermaid
+flowchart TB
+  subgraph Docker["Docker Compose"]
+    AF[Airflow DAG] --> P[Pipeline Python]
+  end
+  S[UCI Online Retail II] --> P
+  P --> D[(Parquet dan DuckDB)]
+  P --> R[Laporan CSV dan grafik]
+  P --> M[Metrik, alert, webhook opsional]
+  G[GitHub] --> CI[GitHub Actions: lint, test, build, cek DAG]
+  G -->|git pull| Docker
+```
