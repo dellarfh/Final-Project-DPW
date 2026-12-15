@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: pytest -v
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker compose build
+      - name: Uji DAG di dalam image
+        run: >
+          docker compose run --rm --entrypoint python airflow -c
+          "from airflow.models import DagBag;
+          b = DagBag('/opt/airflow/dags', include_examples=False);
+          assert not b.import_errors, b.import_errors;
+          assert 'retail_segmentation_pipeline' in b.dags"
