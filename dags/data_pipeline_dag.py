@@ -16,7 +16,7 @@ with DAG(
     max_active_runs=1,
     default_args={"retries": 2, "retry_delay": timedelta(seconds=30)},
     params={
-        "until": Param("", type="string", pattern=r"^$|^\d{4}-\d{2}$",
+        "until": Param("", type=["null", "string"], pattern=r"^$|^\d{4}-\d{2}$",
                        description="Muat sampai bulan YYYY-MM, kosong = semua"),
         "reset": Param(False, type="boolean", description="Mulai dari awal"),
         "min_valid_ratio": Param(0.5, type="number", minimum=0, maximum=1,
@@ -26,7 +26,7 @@ with DAG(
 ) as dag:
     ingest = BashOperator(
         task_id="ingest",
-        bash_command=RUN + " ingest --until '{{ params.until }}'"
+        bash_command=RUN + " ingest --until '{{ params.until or '' }}'"
                            "{% if params.reset %} --reset{% endif %}",
     )
     validate = BashOperator(

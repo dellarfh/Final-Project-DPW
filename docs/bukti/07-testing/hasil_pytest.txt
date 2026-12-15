@@ -1,0 +1,23 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\Semester  5\Data Processing Workflow\Code\final-project\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Semester  5\Data Processing Workflow\Code\final-project
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 13 items / 1 skipped
+
+tests/data_quality/test_warehouse.py::test_star_schema_quality_and_idempotency PASSED [  7%]
+tests/data_quality/test_warehouse.py::test_quality_gate_failure_writes_alert PASSED [ 15%]
+tests/unit/test_ingestion.py::test_incremental_and_rerun_has_no_duplicates PASSED [ 23%]
+tests/unit/test_ingestion.py::test_download_retries_then_fails PASSED    [ 30%]
+tests/unit/test_validation.py::test_good_row_passes PASSED               [ 38%]
+tests/unit/test_validation.py::test_bad_row_is_quarantined_with_reason[changes0-cancelled_invoice] PASSED [ 46%]
+tests/unit/test_validation.py::test_bad_row_is_quarantined_with_reason[changes1-invalid_invoice_no] PASSED [ 53%]
+tests/unit/test_validation.py::test_bad_row_is_quarantined_with_reason[changes2-non_product_code] PASSED [ 61%]
+tests/unit/test_validation.py::test_bad_row_is_quarantined_with_reason[changes3-non_positive_quantity] PASSED [ 69%]
+tests/unit/test_validation.py::test_bad_row_is_quarantined_with_reason[changes4-non_positive_price] PASSED [ 76%]
+tests/unit/test_validation.py::test_bad_row_is_quarantined_with_reason[changes5-missing_customer_id] PASSED [ 84%]
+tests/unit/test_validation.py::test_bad_row_is_quarantined_with_reason[changes6-missing_invoice_date] PASSED [ 92%]
+tests/unit/test_validation.py::test_duplicate_keeps_one PASSED           [100%]
+
+======================= 13 passed, 1 skipped in 11.11s ========================
